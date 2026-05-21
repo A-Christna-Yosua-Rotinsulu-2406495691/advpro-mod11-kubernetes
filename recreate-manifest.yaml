@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spring-petclinic-recreate
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: spring-petclinic-recreate
+  strategy:
+    type: Recreate # Strategi Recreate: Matikan semua pod lama sebelum membuat yang baru
+  template:
+    metadata:
+      labels:
+        app: spring-petclinic-recreate
+    spec:
+      containers:
+      - image: docker.io/springcommunity/spring-petclinic-rest:3.0.2
+        name: spring-petclinic-recreate
+        ports:
+        - containerPort: 9966
